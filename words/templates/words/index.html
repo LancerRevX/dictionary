@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block body %}
+    <main class="container mx-auto p-4 min-h-screen sm:border-2 sm:border-amber-500 bg-amber-100 sm:rounded-xl flex flex-col items-stretch sm:my-8"
+          x-data="{openedId: null}">
+        <input type="search"
+               name=""
+               id=""
+               class="bg-white border border-neutral-400 px-2 rounded mb-4"
+               placeholder="{% trans "search..." %}">
+
+        <button class="border-2 border-green-500 bg-green-100 mb-4">+ New word</button>
+
+        {% for word in words %}
+            <article x-data="{id: {{ word.id }} }" id="word-{{ word.id }}">
+                <div x-on:click="openedId = id; console.log(id)"
+                x-bind:class="{'hidden': openedId == id}"
+                     hx-get="{% url "show_word" id=word.id %}" hx-target="#word-{{ word.id }}-wrapper">{{ word }}</div>
+                <div class="hidden"
+                     x-bind:class="{'block!': openedId == id}"
+                     id="word-{{ word.id }}-wrapper">
+                    </div>
+            </article>
+        {% endfor %}
+
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; first</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+                {% endif %}
+
+                <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.</span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                {% endif %}
+            </span>
+        </div>
+    </main>
+{% endblock body %}

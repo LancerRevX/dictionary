@@ -17,10 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
-from words.views import WordListView
+import words.views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("__reload__/", include("django_browser_reload.urls")),
-    path('', WordListView.as_view())
+    path('', words.views.index),
+    path('words/<int:id>', words.views.show, name='show_word'),
 ]

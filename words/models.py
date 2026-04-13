@@ -5,6 +5,7 @@ from django.utils.translation import gettext as _
 
 class PartOfSpeech(TextChoices):
     ADJ = 'adj', _('adjective')
+    NOUN = 'noun', _('noun')
 
 
 class Word(Model):
@@ -17,11 +18,15 @@ class Word(Model):
         return f'{self.spelling} ({self.part_of_speech})'
 
 class Definition(Model):
-    word = ForeignKey(Word, on_delete=CASCADE)
+    word = ForeignKey(Word, on_delete=CASCADE, related_name='definitions')
+    template = CharField(verbose_name=_('template'), default=r'{}')
     text = CharField(verbose_name=_('text'))
     source = CharField(verbose_name=_('source'))
 
+    def __str__(self) -> str:
+        return self.template.format(self.word.spelling)
+
 class Example(Model):
-    word = ForeignKey(Word, on_delete=CASCADE)
+    definition = ForeignKey(Definition, on_delete=CASCADE, related_name='examples')
     text = CharField(verbose_name=_('text'))
     source = CharField(verbose_name=_('source'))

@@ -11,6 +11,11 @@ class ExampleInline(admin.TabularInline):
     model = Example
 
 
+@admin.register(Definition)
+class DefinitionAdmin(admin.ModelAdmin):
+    inlines = [ExampleInline]
+
+
 @admin.register(Word)
 class WordAdmin(admin.ModelAdmin):
-    inlines = [DefinitionInline, ExampleInline]
+    inlines = [DefinitionInline]
